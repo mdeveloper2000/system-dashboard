@@ -1,0 +1,35 @@
+<%- include("./partials/header") %>
+
+<div id="app" data-memory="<%= settings.memoryInterval %>" class="row">
+    <div class="col-12 mt-1">
+        <div class="card text-center border-3 border-primary">
+        <div class="mt-2"><i class="bi bi-memory"></i></div>
+        <div class="card-body">
+            <h5 class="card-title">Memory</h5>
+            <div class="card-text text-center">
+                <p>Free memory (GB): <%= memory.freememGB.toFixed(2) %></p>
+                <p>Free memory (MB): <%= Math.round(memory.freememMB) %></p>
+                <p>Total memory (GB): <%= memory.totalmemGB %></p>
+                <p>Total memory (MB): <%= memory.totalmemMB %></p>
+                <p>Used memory (%): <%= memory.usedMemory %></p></div>                      
+            </div>
+        </div>
+    </div>
+    <div class="col-12 mt-1">
+        <div class="progress-stacked fw-bold">
+        <div class="progress" style="width: <%= memory.usedMemory %>%">
+            <div class="progress-bar bg-danger progress-bar-striped progress-bar-animated">
+                <%= memory.usedMemory %>%
+            </div>
+        </div>
+        <div class="progress" style="width: <%= memory.remainingMemory %>%">
+            <div class="progress-bar bg-success">
+                <%= memory.remainingMemory %>%
+            </div>
+        </div>
+    </div>    
+</div>
+
+<script src="/js/memory.js"></script>
+
+<%- include("./partials/footer") %>

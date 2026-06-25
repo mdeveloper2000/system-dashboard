@@ -1,0 +1,39 @@
+<nav class="navbar navbar-expand-lg bg-primary rounded-bottom">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/">
+            <i class="bi bi-pc-display <%= page === 'Home' ? 'opacity-100' : 'opacity-50' %>"></i>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link <%= page === 'Home' ? 'active' : '' %>" aria-current="page" href="/">
+                        <i class="bi bi-house-fill"></i> Home
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <%= page === 'OS (Details)' ? 'active' : '' %>" href="/os">
+                      <i class="bi bi-file-code-fill"></i> OS
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <%= page === 'CPU (Details)' ? 'active' : '' %>" href="/cpu">
+                      <i class="bi bi-cpu-fill"></i> CPU
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <%= page === 'Memory (Details)' ? 'active' : '' %>" href="/memory">
+                        <i class="bi bi-memory"></i> Memory
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <%= page === 'Settings' ? 'active' : '' %>" href="/settings">
+                        <i class="bi bi-gear-fill"></i> Settings
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

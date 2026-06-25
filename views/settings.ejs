@@ -1,0 +1,60 @@
+<%- include("./partials/header") %>
+
+<div class="row mt-1">
+    <div class="col-12">
+        <div class="card text-center border-3 border-primary">
+            <div class="mt-2">
+                <i class="bi bi-gear-fill"></i>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">Settings</h5>
+                <div class="card-text">
+                    <form class="w-50 mb-3 mx-auto rounded border shadow p-3">
+                        <div class="mb-3">
+                            <label class="form-label">Memory refresh interval</label>
+                            <select class="form-select" name="memory">
+                                <% const memory = String(settings.memoryInterval) %>
+                                <option value="0" <%= memory === "0" ? "selected" : "" %>>Do not update</option>
+                                <option value="5000" <%= memory === "5000" ? "selected" : "" %>>5 seconds</option>
+                                <option value="10000" <%= memory === "10000" ? "selected" : "" %>>10 seconds</option>
+                                <option value="15000" <%= memory === "15000" ? "selected" : "" %>>15 seconds</option>
+                                <option value="30000" <%= memory === "30000" ? "selected" : "" %>>30 seconds</option>
+                                <option value="60000" <%= memory === "60000" ? "selected" : "" %>>1 minute</option>
+                                <option value="300000" <%= memory === "300000" ? "selected" : "" %>>5 minutes</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Uptime refresh interval</label>
+                            <select class="form-select" name="uptime">
+                                <% const uptime = String(settings.uptimeInterval) %>
+                                <option value="0" <%= uptime === "0" ? "selected" : "" %>>Do not update</option>
+                                <option value="5000" <%= uptime === "5000" ? "selected" : "" %>>5 seconds</option>
+                                <option value="10000" <%= uptime === "10000" ? "selected" : "" %>>10 seconds</option>
+                                <option value="15000" <%= uptime === "15000" ? "selected" : "" %>>15 seconds</option>
+                                <option value="30000" <%= uptime === "30000" ? "selected" : "" %>>30 seconds</option>
+                                <option value="60000" <%= uptime === "60000" ? "selected" : "" %>>1 minute</option>
+                                <option value="300000" <%= uptime === "300000" ? "selected" : "" %>>5 minutes</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <div class="alert d-flex d-none gap-3 fw-bold" role="alert">
+                                <i class="bi bi-info-square-fill"></i>
+                                <span class="message"></span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-floppy-fill"></i> Save changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/js/update.js"></script>
+<script src="/js/message.js"></script>
+
+<%- include("./partials/footer") %>
